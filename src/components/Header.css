@@ -231,3 +231,17 @@
       animation: none;
     }
   }
+
+.mobile-phone-icon {
+  display: none;
+  color: var(--navy);
+  padding: 6px;
+}
+
+@media (max-width: 1080px) {
+  .mobile-phone-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+}

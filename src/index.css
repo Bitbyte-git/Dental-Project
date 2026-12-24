@@ -445,3 +445,42 @@ img {
 .invisalign-feature-item:hover {
   transform: translateY(-4px) scale(1.04);
 }
+
+a[href^="tel:"] {
+  letter-spacing: 0.03em;
+  word-spacing: 0.18em;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+html,
+body {
+  overflow-x: hidden;
+}
+
+@media (max-width: 640px) {
+  .btn {
+    padding: 11px 20px;
+    font-size: 0.92rem;
+  }
+  .invisalign-carousel-wrap {
+    transform: scale(0.74);
+    transform-origin: center center;
+    margin: -24px 0;
+  }
+}
+
+@media (max-width: 640px) {
+  .hero-anim-4 .btn {
+    width: 100%;
+    justify-content: center;
+  }
+  .grid-3 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+  .grid-3 .card {
+    padding: 16px;
+    border-radius: 18px;
+  }
+}

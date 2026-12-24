@@ -119,6 +119,7 @@ export default function InvisalignShowcase() {
               }}
             >
               <div
+                className="invisalign-carousel-wrap"
                 style={{
                   position: "relative",
                   width: "100%",

@@ -62,6 +62,13 @@ export default function Header() {
             <Calendar size={16} />
             <span>Book Visit</span>
           </Link>
+          <a
+            href={CLINIC.phoneHref}
+            className="mobile-phone-icon"
+            aria-label="Call clinic"
+          >
+            <Phone size={20} />
+          </a>
           <button
             type="button"
             className="mobile-toggle"

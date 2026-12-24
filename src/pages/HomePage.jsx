@@ -95,20 +95,31 @@ export default function HomePage() {
             <span className="eyebrow eyebrow-gold hero-anim-1">
               {CLINIC.tagline}
             </span>
-            <h1 style={{ fontSize: "clamp(2.2rem, 4.4vw, 3.35rem)", marginBottom: "18px" }}>
-              {HERO_TITLE.split("").map((char, idx) => {
-                const isBlue = idx >= 15 && idx < 26;
-                const delay = `${((idx * 0.17) % 2.4).toFixed(2)}s`;
+            <h1 style={{ fontSize: "clamp(2rem, 4.4vw, 3.35rem)", marginBottom: "18px" }}>
+              {HERO_TITLE.split(" ").map((word, wIdx, words) => {
+                const startIdx = words.slice(0, wIdx).join(" ").length + (wIdx > 0 ? 1 : 0);
                 return (
                   <span
-                    key={idx}
-                    className="kilovolt-char"
-                    style={{
-                      color: isBlue ? "var(--blue)" : "var(--navy)",
-                      animationDelay: delay,
-                    }}
+                    key={wIdx}
+                    style={{ display: "inline-block", whiteSpace: "nowrap", marginRight: "0.26em" }}
                   >
-                    {char === " " ? "\u00A0" : char}
+                    {word.split("").map((char, cIdx) => {
+                      const idx = startIdx + cIdx;
+                      const isBlue = idx >= 15 && idx < 26;
+                      const delay = `${((idx * 0.17) % 2.4).toFixed(2)}s`;
+                      return (
+                        <span
+                          key={cIdx}
+                          className="kilovolt-char"
+                          style={{
+                            color: isBlue ? "var(--blue)" : "var(--navy)",
+                            animationDelay: delay,
+                          }}
+                        >
+                          {char}
+                        </span>
+                      );
+                    })}
                   </span>
                 );
               })}
@@ -129,15 +140,14 @@ export default function HomePage() {
               treatment painless, precise, and stress-free.
             </p>
             <div className="hero-anim-4" style={{ display: "flex", flexWrap: "wrap", gap: "14px" }}>
-              <a
-                href={CLINIC.whatsappHref}
-                target="_blank"
-                rel="noreferrer"
+              <button
+                type="button"
+                onClick={() => window.dispatchEvent(new CustomEvent("open-booking-modal"))}
                 className="btn btn-primary header-cta-animated"
               >
                 <MessageCircle size={18} />
                 Book Appointment
-              </a>
+              </button>
               <Link to="/services" className="btn btn-outline">
                 Explore Services
                 <ArrowRight size={18} />
@@ -155,9 +165,17 @@ export default function HomePage() {
                 color: "var(--navy)",
               }}
             >
-              <span style={{ display: "inline-flex", alignItems: "center", gap: "6px" }}>
+              <a
+                href={CLINIC.phoneHref}
+                style={{
+                  display: "inline-flex",
+                  alignItems: "center",
+                  gap: "6px",
+                  color: "var(--navy)",
+                }}
+              >
                 <Phone size={15} color="#2688CC" /> {CLINIC.phoneDisplay}
-              </span>
+              </a>
               <span style={{ display: "inline-flex", alignItems: "center", gap: "6px" }}>
                 <MapPin size={15} color="#2688CC" /> Hasthampatti, Salem
               </span>
