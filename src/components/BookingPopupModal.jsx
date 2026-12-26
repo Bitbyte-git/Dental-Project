@@ -6,13 +6,18 @@ export default function BookingPopupModal() {
   const [open, setOpen] = useState(false);
 
   useEffect(() => {
-    const timer = setTimeout(() => {
+    let intervalId;
+    const initialTimer = setTimeout(() => {
       setOpen(true);
-    }, 20000);
+      intervalId = setInterval(() => {
+        setOpen(true);
+      }, 35000);
+    }, 10000);
     const handleOpen = () => setOpen(true);
     window.addEventListener("open-booking-modal", handleOpen);
     return () => {
-      clearTimeout(timer);
+      clearTimeout(initialTimer);
+      if (intervalId) clearInterval(intervalId);
       window.removeEventListener("open-booking-modal", handleOpen);
     };
   }, []);

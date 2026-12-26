@@ -72,7 +72,7 @@ export default function InvisalignShowcase() {
             <div>
               <span className="eyebrow" style={{ marginBottom: "14px" }}>
                 <Sparkles size={14} color="#2688CC" />
-                Certified Invisalign® Provider
+                Certified Invisalign Provider
               </span>
               <h2
                 style={{
@@ -90,7 +90,7 @@ export default function InvisalignShowcase() {
                     paddingBottom: "2px",
                   }}
                 >
-                  Invisalign®
+                  Invisalign
                 </span>
               </h2>
               <p

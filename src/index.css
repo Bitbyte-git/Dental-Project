@@ -484,3 +484,26 @@ body {
     border-radius: 18px;
   }
 }
+
+@media (max-width: 768px) {
+  .hero-section {
+    padding-top: 32px !important;
+    padding-bottom: 40px !important;
+  }
+  .hero-bg-img {
+    display: none;
+  }
+}
+
+@media (max-width: 480px) {
+  .invisalign-carousel-wrap {
+    transform: scale(0.64);
+    margin: -36px 0;
+  }
+}
+
+@media (max-width: 420px) {
+  .grid-3 {
+    grid-template-columns: 1fr;
+  }
+}

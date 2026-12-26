@@ -60,7 +60,7 @@ export default function HomePage() {
     <>
       {/* 2. Hero with Full-Width Background Image */}
       <section
-        className="section"
+        className="section hero-section"
         style={{
           position: "relative",
           overflow: "hidden",
@@ -74,6 +74,7 @@ export default function HomePage() {
             src={heroImg}
             alt=""
             aria-hidden="true"
+            className="hero-bg-img"
             style={{
               position: "absolute",
               inset: 0,
